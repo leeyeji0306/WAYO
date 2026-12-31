@@ -19,3 +19,5 @@ WAYO: 중·고등학생용 진로 탐색 서비스. 휴대폰 웹 중심이고, 
 깃허브: leeyeji0306/WAYO. 사용자가 저장소 코드 일부에 자동 줄 정리를 했다. 올릴 때 main 은 건드리지 않고 브랜치(Frontend)를 쓴다.
 
 로그인: GOOGLE_CLIENT_ID 값이 없으면 체험 계정, 있으면 구글 로그인만 열린다(구글 로그인은 실제 키로 확인한 적 없음).
+
+Backend 브랜치: 커리어넷 직업·전공을 MySQL 에 저장하는 scripts/careernet (npm run careernet). 앱 화면과 회원 정보는 아직 MySQL 을 쓰지 않는다. 특성 값은 팀 검토 전 초안.
