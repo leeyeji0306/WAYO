@@ -109,6 +109,9 @@ export function TestPlay() {
   const done = questions.filter(x => session.answers[x.id]).length;
   const percent = Math.round((done / questions.length) * 100);
   const label = AREAS[chapter].label;
+  const guide = best && !worst ? "이제 다른 글에서 ‘덜 중요’도 하나 골라 주세요"
+    : worst && !best ? "이제 다른 글에서 ‘가장 중요’도 하나 골라 주세요"
+    : "두 가지를 모두 고르면 다음으로 넘어가요";
 
   return (
     <Screen plain>
@@ -151,10 +154,11 @@ export function TestPlay() {
               <Friend name="cloud" height={88} className="relative" />
             </div>
             <fieldset key={q.id} className="flex flex-col gap-2.5 p-4">
-              <legend className="title float-left mb-2 w-full text-[30px]">{q.kind === "ab" ? "어느 쪽에 더 가까운가요?" : q.text}</legend>
+              <legend className="title float-left mb-2 w-full text-[30px]">{q.kind === "ab" ? "어느 쪽에 더 가까운가요?" : q.kind === "triple" ? "가장 중요한 것 하나, 덜 중요한 것 하나를 골라 주세요" : q.text}</legend>
               {q.kind === "ab" && q.text.split("\n").map((t, i) => (
                 <p key={t} className={`flex gap-3 rounded-xl border-2 border-line p-3 text-[15px] leading-6 ${i ? "bg-pink" : "bg-sky"}`}><b className="jua">{i ? "B" : "A"}</b>{t}</p>
               ))}
+              {q.kind === "triple" && <p role="status" className={`rounded-lg px-3 py-2 text-[13px] ${draft.includes("") ? "bg-sun" : "bg-[#e3f1ff]"}`}>{guide}</p>}
               {q.kind === "triple" ? q.options.map(o => (
                 <div key={o.value} className="card p-3">
                   <p className="text-[15px]">{o.text}</p>
@@ -169,7 +173,7 @@ export function TestPlay() {
           {last
             ? <button type="button" className="btn btn-yellow" disabled={done < questions.length || busy} onClick={finish}>{busy ? "결과를 만드는 중…" : "결과 보기"}</button>
             : answer && !draft.includes("") && <button type="button" className="chip mx-auto" onClick={() => go(index + 1)}>다음 질문</button>}
-          <p className="text-center text-xs">고르면 바로 저장하고 넘어가요</p>
+          {q.kind !== "triple" && <p className="text-center text-xs">고르면 바로 저장하고 넘어가요</p>}
         </>
       )}
     </Screen>
